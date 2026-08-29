@@ -104,8 +104,10 @@ function App() {
           <Dashboard
             project={app.activeProject}
             ideaCount={parkedCount}
+            journal={app.state.journal}
             onNewIdea={() => setShowNewIdea(true)}
             onComplete={() => app.completeProject(app.activeProject!.id)}
+            onOpenJournal={() => setTab('journal')}
           />
         )}
         {tab === 'vault' && (

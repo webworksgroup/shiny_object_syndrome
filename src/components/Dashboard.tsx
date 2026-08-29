@@ -1,14 +1,24 @@
 import { daysSince, formatDate } from '../lib/date'
-import type { Idea, Project } from '../types'
+import { needsWeeklyReflectionNudge } from '../lib/challenges'
+import type { Idea, JournalEntry, Project } from '../types'
 
 interface Props {
   project: Project
   ideaCount: number
+  journal: JournalEntry[]
   onNewIdea: () => void
   onComplete: () => void
+  onOpenJournal: () => void
 }
 
-export function Dashboard({ project, ideaCount, onNewIdea, onComplete }: Props) {
+export function Dashboard({
+  project,
+  ideaCount,
+  journal,
+  onNewIdea,
+  onComplete,
+  onOpenJournal,
+}: Props) {
   const daysIn = daysSince(project.startedAt)
   const progress = Math.min(100, Math.round((daysIn / project.commitmentDays) * 100))
   const commitmentMet = daysIn >= project.commitmentDays
@@ -65,6 +75,15 @@ export function Dashboard({ project, ideaCount, onNewIdea, onComplete }: Props) 
         Tu as <strong className="text-white">{ideaCount}</strong> idée(s) en attente dans ton
         coffre. Elles ne partent nulle part — regarde-les quand ce projet sera terminé.
       </div>
+
+      {needsWeeklyReflectionNudge(journal) && (
+        <button
+          onClick={onOpenJournal}
+          className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-left text-sm text-white/50 transition hover:bg-white/5"
+        >
+          📝 Pas encore de réflexion notée cette semaine — deux lignes suffisent.
+        </button>
+      )}
     </div>
   )
 }

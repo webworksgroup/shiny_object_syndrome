@@ -19,3 +19,13 @@ export function formatDateTime(iso: string): string {
     minute: '2-digit',
   })
 }
+
+/** Monday-anchored ISO date key identifying the calendar week of a date. */
+export function weekKey(iso: string): string {
+  const d = new Date(iso)
+  const day = d.getDay()
+  const diffToMonday = day === 0 ? -6 : 1 - day
+  d.setHours(0, 0, 0, 0)
+  d.setDate(d.getDate() + diffToMonday)
+  return d.toISOString().slice(0, 10)
+}
