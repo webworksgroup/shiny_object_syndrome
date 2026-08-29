@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui, 'Segoe UI', Roboto, sans-serif;
+  background: #0b0c10;
+  color: #e6e6ef;
+}
+
+::selection {
+  background: rgba(192, 132, 252, 0.35);
+}
